@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OS Processes Visualization</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>OS <span class="highlight">Visualizer</span></h1>
+            <p>Interactive simulations of operating system algorithms</p>
+        </header>
+
+        <div class="glass-panel main-content">
+            <!-- Step 1: Category Selection -->
+            <div class="section" id="category-selection">
+                <h2>1. Select Process Category</h2>
+                <div class="card-grid">
+                    <div class="card" data-category="cpu">
+                        <div class="icon">💻</div>
+                        <h3>CPU Scheduling</h3>
+                    </div>
+                    <div class="card" data-category="memory">
+                        <div class="icon">🧠</div>
+                        <h3>Memory Management</h3>
+                    </div>
+                    <div class="card" data-category="vmemory">
+                        <div class="icon">📄</div>
+                        <h3>Virtual Memory</h3>
+                    </div>
+                    <div class="card" data-category="disk">
+                        <div class="icon">💽</div>
+                        <h3>Disk Scheduling</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Algorithm Selection -->
+            <div class="section hidden" id="algorithm-selection">
+                <h2>2. Select Algorithm</h2>
+                <div class="controls">
+                    <select id="algorithm-dropdown">
+                        <!-- Populated dynamically via JS -->
+                    </select>
+                </div>
+            </div>
+
+            <!-- Step 3: Input Fields -->
+            <div class="section hidden" id="input-section">
+                <h2>3. Configure Parameters</h2>
+                <div id="dynamic-inputs">
+                    <!-- Populated dynamically via JS -->
+                </div>
+                <button id="simulate-btn" class="primary-btn">Run Simulation ✨</button>
+            </div>
+            
+            <!-- Step 4: Visualization -->
+            <div class="section hidden" id="visualization-section">
+                <h2>Visualization</h2>
+                <div id="animation-container">
+                    <!-- Gantt chart / Disk graph will be drawn here -->
+                </div>
+                <button id="reset-btn" class="secondary-btn">Reset</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/render.js') }}"></script>
+</body>
+</html>
